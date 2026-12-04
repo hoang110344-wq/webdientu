@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ký hiệu linh kiện điện tử - ElectroKit</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container-custom header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo-web.png" alt="Logo ElectroKit">
+        <span>ElectroKit SV Điện Tử</span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
+        <ul>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="dien-tro.html">Mã màu điện trở</a></li>
+          <li><a href="dinh-luat-ohm.html">Định luật Ohm</a></li>
+          <li><a href="ky-hieu.html" class="active">Ký hiệu linh kiện</a></li>
+          <li><a href="gop-y.html">Góp ý</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container-custom">
+      <section class="content-box">
+        <h1 class="section-title">Bảng ký hiệu linh kiện điện tử cơ bản</h1>
+        <p>Tổng hợp 10 linh kiện thông dụng nhất trên sơ đồ nguyên lý (Schematic) giúp sinh viên đọc hiểu bản vẽ mạch điện tử.</p>
+
+        <table class="data-table symbol-table">
+          <caption>Bảng 2: Ký hiệu nguyên lý, chữ cái đại diện và công dụng linh kiện</caption>
+          <thead>
+            <tr>
+              <th scope="col">Hình ký hiệu</th>
+              <th scope="col">Tên linh kiện</th>
+              <th scope="col">Ký hiệu chữ</th>
+              <th scope="col">Công dụng chính</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-nhan="Hình ký hiệu">
+                <img class="symbol-img" alt="Ký hiệu điện trở" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'><line x1='5' y1='20' x2='25' y2='20' stroke='%230f4c81' stroke-width='3'/><rect x='25' y='11' width='50' height='18' fill='none' stroke='%230f4c81' stroke-width='3'/><line x1='75' y1='20' x2='95' y2='20' stroke='%230f4c81' stroke-width='3'/></svg>">
+              </td>
+              <td data-nhan="Tên linh kiện">Điện trở (Resistor)</td>
+              <td data-nhan="Ký hiệu chữ"><strong>R</strong></td>
+              <td data-nhan="Công dụng">Hạn chế cường độ dòng điện và phân chia điện áp trong mạch.</td>
+            </tr>
+            <tr>
+              <td data-nhan="Hình ký hiệu">
+                <img class="symbol-img" alt="Ký hiệu tụ điện không phân cực" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'><line x1='5' y1='20' x2='44' y2='20' stroke='%230f4c81' stroke-width='3'/><line x1='44' y1='6' x2='44' y2='34' stroke='%230f4c81' stroke-width='3'/><line x1='56' y1='6' x2='56' y2='34' stroke='%230f4c81' stroke-width='3'/><line x1='56' y1='20' x2='95' y2='20' stroke='%230f4c81' stroke-width='3'/></svg>">
+              </td>
+              <td data-nhan="Tên linh kiện">Tụ điện (Capacitor)</td>
+              <td data-nhan="Ký hiệu chữ"><strong>C</strong></td>
+              <td data-nhan="Công dụng">Tích phóng điện năng, lọc nhiễu nguồn và dẫn tín hiệu xoay chiều.</td>
+            </tr>
+            <tr>
+              <td data-nhan="Hình ký hiệu">
+                <img class="symbol-img" alt="Ký hiệu cuộn cảm" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'><path d='M5 25 H20 A7 7 0 0 1 35 25 A7 7 0 0 1 50 25 A7 7 0 0 1 65 25 A7 7 0 0 1 80 25 H95' fill='none' stroke='%230f4c81' stroke-width='3'/></svg>">
+              </td>
+              <td data-nhan="Tên linh kiện">Cuộn cảm (Inductor)</td>
+              <td data-nhan="Ký hiệu chữ"><strong>L</strong></td>
+              <td data-nhan="Công dụng">Tích trữ năng lượng từ trường, lọc tần số cao và tạo mạch cộng hưởng.</td>
+            </tr>
+            <tr>
+              <td data-nhan="Hình ký hiệu">
+                <img class="symbol-img" alt="Ký hiệu điốt chỉnh lưu" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'><line x1='5' y1='20' x2='38' y2='20' stroke='%230f4c81' stroke-width='3'/><polygon points='38,8 38,32 62,20' fill='none' stroke='%230f4c81' stroke-width='3'/><line x1='62' y1='8' x2='62' y2='32' stroke='%230f4c81' stroke-width='3'/><line x1='62' y1='20' x2='95' y2='20' stroke='%230f4c81' stroke-width='3'/></svg>">
+              </td>
+              <td data-nhan="Tên linh kiện">Điốt (Diode)</td>
+              <td data-nhan="Ký hiệu chữ"><strong>D</strong></td>
+              <td data-nhan="Công dụng">Cho dòng điện đi qua theo một chiều duy nhất, dùng để chỉnh lưu AC sang DC.</td>
+            </tr>
+            <tr>
+              <td data-nhan="Hình ký hiệu">
+                <img class="symbol-img" alt="Ký hiệu điốt phát quang LED" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'><line x1='5' y1='24' x2='38' y2='24' stroke='%230f4c81' stroke-width='3'/><polygon points='38,14 38,34 60,24' fill='none' stroke='%230f4c81' stroke-width='3'/><line x1='60' y1='14' x2='60' y2='34' stroke='%230f4c81' stroke-width='3'/><line x1='60' y1='24' x2='95' y2='24' stroke='%230f4c81' stroke-width='3'/><line x1='48' y1='10' x2='58' y2='3' stroke='%23dc2626' stroke-width='2'/><line x1='58' y1='12' x2='68' y2='5' stroke='%23dc2626' stroke-width='2'/></svg>">
+              </td>
+              <td data-nhan="Tên linh kiện">Điốt phát quang (LED)</td>
+              <td data-nhan="Ký hiệu chữ"><strong>LED / D</strong></td>
+              <td data-nhan="Công dụng">Phát sáng khi được phân cực thuận, dùng làm đèn báo trạng thái và chiếu sáng.</td>
+            </tr>
+            <tr>
+              <td data-nhan="Hình ký hiệu">
+                <img class="symbol-img" alt="Ký hiệu Transistor lưỡng cực BJT" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'><circle cx='52' cy='20' r='16' fill='none' stroke='%230f4c81' stroke-width='2.5'/><line x1='15' y1='20' x2='44' y2='20' stroke='%230f4c81' stroke-width='3'/><line x1='44' y1='10' x2='44' y2='30' stroke='%230f4c81' stroke-width='3'/><line x1='44' y1='15' x2='62' y2='5' stroke='%230f4c81' stroke-width='2.5'/><line x1='44' y1='25' x2='62' y2='35' stroke='%230f4c81' stroke-width='2.5'/></svg>">
+              </td>
+              <td data-nhan="Tên linh kiện">Transistor (BJT)</td>
+              <td data-nhan="Ký hiệu chữ"><strong>Q / T</strong></td>
+              <td data-nhan="Công dụng">Khuếch đại tín hiệu điện hoặc hoạt động như khóa đóng cắt điện tử.</td>
+            </tr>
+            <tr>
+              <td data-nhan="Hình ký hiệu">
+                <img class="symbol-img" alt="Ký hiệu biến trở" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'><line x1='5' y1='22' x2='25' y2='22' stroke='%230f4c81' stroke-width='3'/><rect x='25' y='14' width='50' height='16' fill='none' stroke='%230f4c81' stroke-width='3'/><line x1='75' y1='22' x2='95' y2='22' stroke='%230f4c81' stroke-width='3'/><line x1='30' y1='35' x2='70' y2='5' stroke='%23dc2626' stroke-width='2.5'/></svg>">
+              </td>
+              <td data-nhan="Tên linh kiện">Biến trở (Potentiometer)</td>
+              <td data-nhan="Ký hiệu chữ"><strong>VR / RV</strong></td>
+              <td data-nhan="Công dụng">Thay đổi giá trị điện trở bằng cơ học để điều chỉnh âm lượng, độ sáng.</td>
+            </tr>
+            <tr>
+              <td data-nhan="Hình ký hiệu">
+                <img class="symbol-img" alt="Ký hiệu vi mạch tích hợp IC" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'><rect x='30' y='6' width='40' height='28' fill='none' stroke='%230f4c81' stroke-width='3'/><line x1='15' y1='13' x2='30' y2='13' stroke='%230f4c81' stroke-width='2.5'/><line x1='15' y1='27' x2='30' y2='27' stroke='%230f4c81' stroke-width='2.5'/><line x1='70' y1='13' x2='85' y2='13' stroke='%230f4c81' stroke-width='2.5'/><line x1='70' y1='27' x2='85' y2='27' stroke='%230f4c81' stroke-width='2.5'/></svg>">
+              </td>
+              <td data-nhan="Tên linh kiện">Vi mạch tích hợp (IC)</td>
+              <td data-nhan="Ký hiệu chữ"><strong>U / IC</strong></td>
+              <td data-nhan="Công dụng">Tích hợp hàng nghìn linh kiện thực hiện chức năng xử lý logic, khuếch đại, ổn áp.</td>
+            </tr>
+            <tr>
+              <td data-nhan="Hình ký hiệu">
+                <img class="symbol-img" alt="Ký hiệu cầu chì" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'><rect x='25' y='11' width='50' height='18' fill='none' stroke='%230f4c81' stroke-width='3'/><line x1='5' y1='20' x2='95' y2='20' stroke='%230f4c81' stroke-width='3'/></svg>">
+              </td>
+              <td data-nhan="Tên linh kiện">Cầu chì (Fuse)</td>
+              <td data-nhan="Ký hiệu chữ"><strong>F / FU</strong></td>
+              <td data-nhan="Công dụng">Tự động ngắt mạch khi dòng điện vượt quá ngưỡng định mức để bảo vệ thiết bị.</td>
+            </tr>
+            <tr>
+              <td data-nhan="Hình ký hiệu">
+                <img class="symbol-img" alt="Ký hiệu thạch anh dao động" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'><line x1='5' y1='20' x2='38' y2='20' stroke='%230f4c81' stroke-width='3'/><line x1='38' y1='8' x2='38' y2='32' stroke='%230f4c81' stroke-width='3'/><rect x='44' y='10' width='12' height='20' fill='none' stroke='%230f4c81' stroke-width='2.5'/><line x1='62' y1='8' x2='62' y2='32' stroke='%230f4c81' stroke-width='3'/><line x1='62' y1='20' x2='95' y2='20' stroke='%230f4c81' stroke-width='3'/></svg>">
+              </td>
+              <td data-nhan="Tên linh kiện">Thạch anh (Crystal)</td>
+              <td data-nhan="Ký hiệu chữ"><strong>X / Y</strong></td>
+              <td data-nhan="Công dụng">Tạo xung nhịp (Clock) tần số chuẩn và ổn định cho vi điều khiển, đồng hồ số.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-custom">
+      <p><strong>Đồ án Lập trình Web - Đề 3:</strong> Website tra cứu và tính toán nhanh cho sinh viên Điện tử</p>
+      <p>Sinh viên thực hiện: Trần Hoàng - MSSV: 110344</p>
+    </div>
+  </footer>
+</body>
+</html>

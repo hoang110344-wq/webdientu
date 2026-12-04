@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tính nhanh Định luật Ohm &amp; Công suất - ElectroKit</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container-custom header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo-web.png" alt="Logo ElectroKit">
+        <span>ElectroKit SV Điện Tử</span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
+        <ul>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="dien-tro.html">Mã màu điện trở</a></li>
+          <li><a href="dinh-luat-ohm.html" class="active">Định luật Ohm</a></li>
+          <li><a href="ky-hieu.html">Ký hiệu linh kiện</a></li>
+          <li><a href="gop-y.html">Góp ý</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container-custom">
+      <div class="calc-grid">
+        <article id="ly-thuyet-ohm" class="content-box">
+          <h1 class="section-title">Định luật Ohm &amp; Công suất điện</h1>
+          <p><strong>Định luật Ohm</strong> phát biểu rằng cường độ dòng điện chạy qua một vật dẫn tỷ lệ thuận với hiệu điện thế đặt vào hai đầu vật dẫn đó và tỷ lệ nghịch với điện trở của nó.</p>
+
+          <div class="formula-card">
+            <div>1. Công thức tính cường độ dòng điện:</div>
+            <div class="formula-math">I = U / R</div>
+            <div>Trong đó: <strong>I</strong> là dòng điện (Ampe - A), <strong>U</strong> là điện áp (Volt - V), <strong>R</strong> là điện trở (Ohm - Ω).</div>
+          </div>
+
+          <div class="formula-card">
+            <div>2. Công thức tính công suất tiêu thụ:</div>
+            <div class="formula-math">P = U × I</div>
+            <div>Trong đó: <strong>P</strong> là công suất điện (Watt - W). Đại lượng này giúp sinh viên chọn công suất chịu tải của điện trở (ví dụ: 0.25W, 0.5W, 1W) tránh cháy linh kiện.</div>
+          </div>
+        </article>
+
+        <section class="content-box" aria-labelledby="calc-heading">
+          <h2 id="calc-heading" class="section-title">Khung tính nhanh U &amp; R</h2>
+          <form id="ohmForm" novalidate>
+            <div class="form-group">
+              <label for="dienApU">Hiệu điện thế U (Volt - V):</label>
+              <input type="text" id="dienApU" name="dienApU" class="form-control-custom" placeholder="Ví dụ: 5 hoặc 12">
+            </div>
+
+            <div class="form-group">
+              <label for="dienTroR">Giá trị điện trở R (Ohm - Ω):</label>
+              <input type="text" id="dienTroR" name="dienTroR" class="form-control-custom" placeholder="Ví dụ: 220 hoặc 1000">
+            </div>
+
+            <button type="submit" class="btn-primary-custom">Tính dòng điện I và công suất P</button>
+
+            <div id="ohmError" class="error-box" role="alert"></div>
+
+            <div id="ohmResult" class="result-box" role="status">
+              <p>Cường độ dòng điện (I): <span id="ketQuaI"></span></p>
+              <p>Công suất tiêu tán (P): <span id="ketQuaP"></span></p>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-custom">
+      <p><strong>Đồ án Lập trình Web - Đề 3:</strong> Website tra cứu và tính toán nhanh cho sinh viên Điện tử</p>
+      <p>Sinh viên thực hiện: Trần Hoàng - MSSV: 110344</p>
+    </div>
+  </footer>
+</body>
+</html>

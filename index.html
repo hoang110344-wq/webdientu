@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElectroKit - Tra cứu &amp; Tính toán nhanh Điện tử</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container-custom header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo-web.png" alt="Logo ElectroKit">
+        <span>ElectroKit SV Điện Tử</span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
+        <ul>
+          <li><a href="index.html" class="active">Trang chủ</a></li>
+          <li><a href="dien-tro.html">Mã màu điện trở</a></li>
+          <li><a href="dinh-luat-ohm.html">Định luật Ohm</a></li>
+          <li><a href="ky-hieu.html">Ký hiệu linh kiện</a></li>
+          <li><a href="gop-y.html">Góp ý</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container-custom">
+      <section class="hero-banner">
+        <h1>Tra cứu linh kiện &amp; tính toán nhanh cho sinh viên Điện tử</h1>
+        <p class="mb-0">Hỗ trợ đọc mã màu điện trở, tra cứu ký hiệu sơ đồ nguyên lý và tính nhanh dòng điện, công suất ngay trên điện thoại khi thực hành mạch.</p>
+      </section>
+
+      <section aria-labelledby="tools-heading">
+        <h2 id="tools-heading" class="section-title">Công cụ tra cứu &amp; tính toán</h2>
+        <div class="tools-grid">
+          <article class="tool-card">
+            <div>
+              <div class="tool-icon" aria-hidden="true">🎨</div>
+              <h3>Mã màu điện trở</h3>
+              <p>Bảng quy ước 12 màu điện trở và bộ đọc giá trị điện trở 4 vạch màu (Ω, kΩ, MΩ).</p>
+            </div>
+            <a href="dien-tro.html" class="btn-card">Mở trang mã màu</a>
+          </article>
+
+          <article class="tool-card">
+            <div>
+              <div class="tool-icon" aria-hidden="true">⚡</div>
+              <h3>Định luật Ohm &amp; Công suất</h3>
+              <p>Ôn công thức I = U / R, P = U × I và nhập U (V), R (Ω) để tính nhanh I (A), P (W).</p>
+            </div>
+            <a href="dinh-luat-ohm.html" class="btn-card">Mở khung tính Ohm</a>
+          </article>
+
+          <article class="tool-card">
+            <div>
+              <div class="tool-icon" aria-hidden="true">🔌</div>
+              <h3>Ký hiệu linh kiện</h3>
+              <p>Tra cứu hình ký hiệu nguyên lý, chữ cái đại diện (R, C, L, D, Q...) và công dụng linh kiện.</p>
+            </div>
+            <a href="ky-hieu.html" class="btn-card">Xem bảng ký hiệu</a>
+          </article>
+
+          <article class="tool-card">
+            <div>
+              <div class="tool-icon" aria-hidden="true">💬</div>
+              <h3>Góp ý &amp; Đề xuất</h3>
+              <p>Đánh giá mức độ hài lòng và đề xuất thêm công cụ mới cho các buổi thực hành.</p>
+            </div>
+            <a href="gop-y.html" class="btn-card">Đi tới form góp ý</a>
+          </article>
+
+          <article class="tool-card">
+            <div>
+              <div class="tool-icon" aria-hidden="true">📄</div>
+              <h3>Tra cứu Datasheet linh kiện</h3>
+              <p>Tìm nhanh thông số kỹ thuật IC, transistor, cảm biến trên kho AllDatasheet.</p>
+            </div>
+            <a href="https://www.alldatasheet.com/" target="_blank" rel="noopener" class="btn-card">Mở AllDatasheet</a>
+          </article>
+
+          <article class="tool-card">
+            <div>
+              <div class="tool-icon" aria-hidden="true">📘</div>
+              <h3>Tài liệu mạch điện tử</h3>
+              <p>Tham khảo bài giảng mạch tương tự, mạch số và linh kiện điện tử cơ bản.</p>
+            </div>
+            <a href="https://www.electronics-tutorials.ws/" target="_blank" rel="noopener" class="btn-card">Mở Electronics Tutorials</a>
+          </article>
+        </div>
+      </section>
+
+      <aside class="ref-aside" aria-labelledby="ref-heading">
+        <h2 id="ref-heading" class="h5 fw-bold text-primary mb-1">Trang web tham khảo chuyên ngành Điện tử</h2>
+        <p class="text-muted small mb-2">Các nguồn tra cứu Datasheet và kiến thức mạch điện tử uy tín:</p>
+        <ul class="ref-list mb-0">
+          <li><a href="https://www.alldatasheet.com/" target="_blank" rel="noopener">AllDatasheet</a> – Tra cứu Datasheet linh kiện bán dẫn, IC, MOSFET.</li>
+          <li><a href="https://www.electronics-tutorials.ws/" target="_blank" rel="noopener">Electronics Tutorials</a> – Lý thuyết mạch điện tương tự, số và linh kiện cơ bản.</li>
+          <li><a href="https://www.digikey.com/en/resources/conversion-calculators" target="_blank" rel="noopener">DigiKey Conversion Calculators</a> – Công cụ quy đổi đại lượng điện và thông số linh kiện.</li>
+          <li><a href="https://www.ti.com/" target="_blank" rel="noopener">Texas Instruments (TI)</a> – Tài liệu ứng dụng nguồn xung, khuếch đại và hệ thống nhúng.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-custom">
+      <p><strong>Đồ án Lập trình Web - Đề 3:</strong> Website tra cứu và tính toán nhanh cho sinh viên Điện tử</p>
+      <p>Sinh viên thực hiện: Trần Hoàng - MSSV: 110344</p>
+    </div>
+  </footer>
+</body>
+</html>

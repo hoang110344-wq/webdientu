@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng mã màu điện trở 12 màu - ElectroKit</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container-custom header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo-web.png" alt="Logo ElectroKit">
+        <span>ElectroKit SV Điện Tử</span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
+        <ul>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="dien-tro.html" class="active">Mã màu điện trở</a></li>
+          <li><a href="dinh-luat-ohm.html">Định luật Ohm</a></li>
+          <li><a href="ky-hieu.html">Ký hiệu linh kiện</a></li>
+          <li><a href="gop-y.html">Góp ý</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container-custom">
+      <section class="content-box">
+        <h1 class="section-title">Quy ước mã màu điện trở (Chuẩn IEC 60062)</h1>
+        <p>Điện trở cắm (Through-hole) thường sử dụng các vòng màu in trên thân để biểu thị giá trị điện trở (Ω) và dung sai (%). Bảng dưới đây tổng hợp đầy đủ 12 màu tiêu chuẩn.</p>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <caption>Bảng 1: Quy ước giá trị 12 vòng màu điện trở</caption>
+            <thead>
+              <tr>
+                <th scope="col">Màu</th>
+                <th scope="col">Chữ số</th>
+                <th scope="col">Hệ số nhân</th>
+                <th scope="col">Sai số</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mau-den">Đen</td>
+                <td>0</td>
+                <td>× 1 Ω (10⁰)</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="mau-nau">Nâu</td>
+                <td>1</td>
+                <td>× 10 Ω (10¹)</td>
+                <td>± 1%</td>
+              </tr>
+              <tr>
+                <td class="mau-do">Đỏ</td>
+                <td>2</td>
+                <td>× 100 Ω (10²)</td>
+                <td>± 2%</td>
+              </tr>
+              <tr>
+                <td class="mau-cam">Cam</td>
+                <td>3</td>
+                <td>× 1 kΩ (10³)</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="mau-vang">Vàng</td>
+                <td>4</td>
+                <td>× 10 kΩ (10⁴)</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="mau-luc">Xanh lục</td>
+                <td>5</td>
+                <td>× 100 kΩ (10⁵)</td>
+                <td>± 0.5%</td>
+              </tr>
+              <tr>
+                <td class="mau-lam">Xanh lam</td>
+                <td>6</td>
+                <td>× 1 MΩ (10⁶)</td>
+                <td>± 0.25%</td>
+              </tr>
+              <tr>
+                <td class="mau-tim">Tím</td>
+                <td>7</td>
+                <td>× 10 MΩ (10⁷)</td>
+                <td>± 0.1%</td>
+              </tr>
+              <tr>
+                <td class="mau-xam">Xám</td>
+                <td>8</td>
+                <td>× 100 MΩ (10⁸)</td>
+                <td>± 0.05%</td>
+              </tr>
+              <tr>
+                <td class="mau-trang">Trắng</td>
+                <td>9</td>
+                <td>× 1 GΩ (10⁹)</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="mau-nhu-vang">Nhũ vàng</td>
+                <td>—</td>
+                <td>× 0.1 Ω (10⁻¹)</td>
+                <td>± 5%</td>
+              </tr>
+              <tr>
+                <td class="mau-nhu-bac">Nhũ bạc</td>
+                <td>—</td>
+                <td>× 0.01 Ω (10⁻²)</td>
+                <td>± 10%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Phần mở rộng (điểm cộng): Form chọn màu 4 vạch bằng select -->
+      <section id="cong-cu-4-vach" class="content-box">
+        <h2 class="section-title">Công cụ đọc điện trở 4 vạch màu</h2>
+        <form id="resistor4BandForm">
+          <div class="band-grid">
+            <div class="form-group">
+              <label for="band1">Vạch 1 (Chữ số 1):</label>
+              <select id="band1" class="form-control-custom">
+                <option value="1" selected>Nâu (1)</option>
+                <option value="2">Đỏ (2)</option>
+                <option value="3">Cam (3)</option>
+                <option value="4">Vàng (4)</option>
+                <option value="5">Xanh lục (5)</option>
+                <option value="6">Xanh lam (6)</option>
+                <option value="7">Tím (7)</option>
+                <option value="8">Xám (8)</option>
+                <option value="9">Trắng (9)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="band2">Vạch 2 (Chữ số 2):</label>
+              <select id="band2" class="form-control-custom">
+                <option value="0" selected>Đen (0)</option>
+                <option value="1">Nâu (1)</option>
+                <option value="2">Đỏ (2)</option>
+                <option value="3">Cam (3)</option>
+                <option value="4">Vàng (4)</option>
+                <option value="5">Xanh lục (5)</option>
+                <option value="6">Xanh lam (6)</option>
+                <option value="7">Tím (7)</option>
+                <option value="8">Xám (8)</option>
+                <option value="9">Trắng (9)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="multiplier">Vạch 3 (Hệ số nhân):</label>
+              <select id="multiplier" class="form-control-custom">
+                <option value="1">Đen (× 1 Ω)</option>
+                <option value="10">Nâu (× 10 Ω)</option>
+                <option value="100" selected>Đỏ (× 100 Ω)</option>
+                <option value="1000">Cam (× 1 kΩ)</option>
+                <option value="10000">Vàng (× 10 kΩ)</option>
+                <option value="100000">Xanh lục (× 100 kΩ)</option>
+                <option value="1000000">Xanh lam (× 1 MΩ)</option>
+                <option value="10000000">Tím (× 10 MΩ)</option>
+                <option value="0.1">Nhũ vàng (× 0.1 Ω)</option>
+                <option value="0.01">Nhũ bạc (× 0.01 Ω)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="tolerance">Vạch 4 (Sai số):</label>
+              <select id="tolerance" class="form-control-custom">
+                <option value="± 5%" selected>Nhũ vàng (± 5%)</option>
+                <option value="± 10%">Nhũ bạc (± 10%)</option>
+                <option value="± 1%">Nâu (± 1%)</option>
+                <option value="± 2%">Đỏ (± 2%)</option>
+                <option value="± 0.5%">Xanh lục (± 0.5%)</option>
+                <option value="± 0.25%">Xanh lam (± 0.25%)</option>
+                <option value="± 0.1%">Tím (± 0.1%)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary-custom">Tính giá trị điện trở</button>
+          <div id="bandResult" class="result-box" role="status"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-custom">
+      <p><strong>Đồ án Lập trình Web - Đề 3:</strong> Website tra cứu và tính toán nhanh cho sinh viên Điện tử</p>
+      <p>Sinh viên thực hiện: Trần Hoàng - MSSV: 110344</p>
+    </div>
+  </footer>
+</body>
+</html>

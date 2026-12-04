@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Góp ý &amp; Đề xuất công cụ - ElectroKit</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container-custom header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo-web.png" alt="Logo ElectroKit">
+        <span>ElectroKit SV Điện Tử</span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
+        <ul>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="dien-tro.html">Mã màu điện trở</a></li>
+          <li><a href="dinh-luat-ohm.html">Định luật Ohm</a></li>
+          <li><a href="ky-hieu.html">Ký hiệu linh kiện</a></li>
+          <li><a href="gop-y.html" class="active">Góp ý</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container-custom">
+      <section class="content-box mx-auto" style="max-width: 760px;">
+        <h1 class="section-title">Góp ý &amp; Đề xuất bổ sung công cụ</h1>
+        <p class="text-muted mb-4">Ý kiến của bạn giúp đội ngũ phát triển hoàn thiện thêm các tiện ích tính toán phục vụ môn Thực hành Điện tử cơ bản và Kỹ thuật xung số.</p>
+
+        <form action="#" method="post">
+          <!-- Trường 1: text -->
+          <div class="mb-3">
+            <label for="hoTen" class="form-label fw-semibold">Họ và tên sinh viên <span class="text-danger">*</span></label>
+            <input type="text" id="hoTen" name="hoTen" class="form-control" placeholder="Nguyễn Văn A" required minlength="3">
+          </div>
+
+          <!-- Trường 2: email -->
+          <div class="mb-3">
+            <label for="emailSv" class="form-label fw-semibold">Email liên hệ <span class="text-danger">*</span></label>
+            <input type="email" id="emailSv" name="emailSv" class="form-control" placeholder="sinhvien@edu.vn" required>
+          </div>
+
+          <!-- Trường 3: text + pattern -->
+          <div class="mb-3">
+            <label for="lopHoc" class="form-label fw-semibold">Lớp sinh hoạt <span class="text-danger">*</span></label>
+            <input type="text" id="lopHoc" name="lopHoc" class="form-control" placeholder="Ví dụ: DTVT24A" pattern="[A-Za-z0-9\-]{3,15}" title="Nhập mã lớp từ 3 đến 15 ký tự chữ hoặc số" required>
+          </div>
+
+          <!-- Trường 4: select -->
+          <div class="mb-3">
+            <label for="congCuBoSung" class="form-label fw-semibold">Công cụ muốn bổ sung <span class="text-danger">*</span></label>
+            <select id="congCuBoSung" name="congCuBoSung" class="form-select" required>
+              <option value="">-- Chọn công cụ đề xuất --</option>
+              <option value="cau-phan-ap">Tính mạch cầu phân áp (Voltage Divider)</option>
+              <option value="led-han-dong">Tính điện trở hạn dòng cho LED</option>
+              <option value="ic-555">Tính tần số mạch tạo xung IC 555</option>
+              <option value="tu-dien-smd">Tra cứu mã tụ dán SMD và điện trở dán</option>
+            </select>
+          </div>
+
+          <!-- Trường 5: radio 1 đến 5 -->
+          <fieldset class="mb-3">
+            <legend class="form-label fw-semibold fs-6">Mức độ hài lòng về website (1 - Rất kém đến 5 - Rất tốt) <span class="text-danger">*</span></legend>
+            <div class="d-flex flex-wrap gap-3">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="haiLong" id="muc1" value="1" required>
+                <label class="form-check-label" for="muc1">1 ★</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="haiLong" id="muc2" value="2">
+                <label class="form-check-label" for="muc2">2 ★</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="haiLong" id="muc3" value="3">
+                <label class="form-check-label" for="muc3">3 ★</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="haiLong" id="muc4" value="4">
+                <label class="form-check-label" for="muc4">4 ★</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="haiLong" id="muc5" value="5" checked>
+                <label class="form-check-label" for="muc5">5 ★</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Trường 6: textarea + minlength -->
+          <div class="mb-3">
+            <label for="noiDungGopY" class="form-label fw-semibold">Nội dung góp ý chi tiết (tối thiểu 15 ký tự) <span class="text-danger">*</span></label>
+            <textarea id="noiDungGopY" name="noiDungGopY" rows="4" class="form-control" minlength="15" placeholder="Mô tả chi tiết tính năng bạn mong muốn..." required></textarea>
+          </div>
+
+          <!-- Trường 7: checkbox -->
+          <div class="mb-4 form-check">
+            <input type="checkbox" class="form-check-input" id="dongYPhanHoi" name="dongYPhanHoi" required>
+            <label class="form-check-label" for="dongYPhanHoi">Tôi đồng ý nhận email phản hồi khi công cụ mới được cập nhật.</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary px-4 py-2 fw-semibold">Gửi góp ý ngay</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-custom">
+      <p><strong>Đồ án Lập trình Web - Đề 3:</strong> Website tra cứu và tính toán nhanh cho sinh viên Điện tử</p>
+      <p>Sinh viên thực hiện: Trần Hoàng - MSSV: 110344</p>
+    </div>
+  </footer>
+</body>
+</html>
