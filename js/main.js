@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Toggle menu trên thiết bị di động
+  // 1. Bật / tắt menu trên thiết bị di động
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
 
@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Xử lý form góp ý trên GitHub Pages (chạy phía trình duyệt)
+  // 2. Xử lý form GÓP Ý (gop-y.html)
   const feedbackForm = document.getElementById('feedbackForm');
   const feedbackResult = document.getElementById('feedbackResult');
 
@@ -26,19 +26,21 @@ document.addEventListener('DOMContentLoaded', () => {
       const hoTen = document.getElementById('hoTen')?.value.trim() || '';
       const lopHoc = document.getElementById('lopHoc')?.value.trim() || '';
       const congCuSelect = document.getElementById('congCuBoSung');
-      const tenCongCu = congCuSelect?.options[congCuSelect.selectedIndex]?.text || '';
-      const haiLong = document.querySelector('input[name="haiLong"]:checked')?.value || '5';
+      const tenCongCu =
+        congCuSelect?.options[congCuSelect.selectedIndex]?.text || '';
+      const haiLong =
+        document.querySelector('input[name="haiLong"]:checked')?.value || '5';
 
       feedbackResult.className = 'result-box show';
       feedbackResult.innerHTML = `
         Đã ghi nhận góp ý từ sinh viên <strong>${hoTen}</strong> (lớp <strong>${lopHoc}</strong>)
-        với mức đánh giá <strong>${haiLong} ★</strong> và đề xuất công cụ: <strong>${tenCongCu}</strong>.
+        — Mức đánh giá: <strong>${haiLong} ★</strong> — Đề xuất: <strong>${tenCongCu}</strong>.
       `;
       feedbackForm.reset();
     });
   }
 
-  // 3. Tính Định luật Ohm & Công suất (nếu có trên trang)
+  // 3. Tính ĐỊNH LUẬT OHM & CÔNG SUẤT (dinh-luat-ohm.html)
   const ohmForm = document.getElementById('ohmForm');
   const ohmResult = document.getElementById('ohmResult');
   const ohmError = document.getElementById('ohmError');
@@ -46,14 +48,35 @@ document.addEventListener('DOMContentLoaded', () => {
   if (ohmForm && ohmResult && ohmError) {
     ohmForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const uVal = parseFloat(document.getElementById('dienAp')?.value);
-      const rVal = parseFloat(document.getElementById('dienTro')?.value);
+
+      const uInput =
+        document.getElementById('dienAp') ||
+        document.getElementById('uValue') ||
+        document.getElementById('voltage') ||
+        document.getElementById('inputU') ||
+        ohmForm.querySelector('input');
+
+      const rInput =
+        document.getElementById('dienTro') ||
+        document.getElementById('rValue') ||
+        document.getElementById('resistance') ||
+        document.getElementById('inputR') ||
+        ohmForm.querySelectorAll('input')[1];
+
+      const uVal = parseFloat(uInput?.value);
+      const rVal = parseFloat(rInput?.value);
 
       ohmResult.classList.remove('show');
       ohmError.classList.remove('show');
 
-      if (Number.isNaN(uVal) || Number.isNaN(rVal) || uVal <= 0 || rVal <= 0) {
-        ohmError.textContent = 'Vui lòng nhập điện áp U (V) và điện trở R (Ω) lớn hơn 0.';
+      if (
+        Number.isNaN(uVal) ||
+        Number.isNaN(rVal) ||
+        uVal <= 0 ||
+        rVal <= 0
+      ) {
+        ohmError.textContent =
+          'Vui lòng nhập điện áp U (V) và điện trở R (Ω) là số lớn hơn 0.';
         ohmError.classList.add('show');
         return;
       }
@@ -61,37 +84,76 @@ document.addEventListener('DOMContentLoaded', () => {
       const currentI = uVal / rVal;
       const powerP = uVal * currentI;
 
+      const formatCurrent = (amp) => {
+        if (amp < 1) return `${amp.toFixed(4)} A (${(amp * 1000).toFixed(2)} mA)`;
+        return `${amp.toFixed(4)} A`;
+      };
+
+      const formatPower = (watt) => {
+        if (watt < 1) return `${watt.toFixed(4)} W (${(watt * 1000).toFixed(2)} mW)`;
+        return `${watt.toFixed(4)} W`;
+      };
+
       ohmResult.innerHTML = `
-        Dòng điện <strong>I = ${currentI.toFixed(4)} A</strong> (${(currentI * 1000).toFixed(2)} mA) —
-        Công suất <strong>P = ${powerP.toFixed(4)} W</strong> (${(powerP * 1000).toFixed(2)} mW).
+        <div>Dòng điện: <strong>I = ${formatCurrent(currentI)}</strong></div>
+        <div>Công suất: <strong>P = ${formatPower(powerP)}</strong></div>
       `;
       ohmResult.classList.add('show');
     });
   }
 
-  // 4. Tính điện trở 4 vạch màu (nếu có trên trang)
-  const bandForm = document.getElementById('resistor4Form');
-  const bandResult = document.getElementById('resistor4Result');
+  // 4. Tính ĐIỆN TRỞ 4 VẠCH MÀU (khớp đúng id của dien-tro.html: resistor4BandForm, band1, band2, multiplier, tolerance, bandResult)
+  const bandForm =
+    document.getElementById('resistor4BandForm') ||
+    document.getElementById('resistor4Form');
+  const bandResult =
+    document.getElementById('bandResult') ||
+    document.getElementById('resistor4Result');
 
   if (bandForm && bandResult) {
     const formatResistance = (ohms) => {
-      if (ohms >= 1e6) return `${(ohms / 1e6).toFixed(2).replace(/\.00$/, '')} MΩ`;
-      if (ohms >= 1e3) return `${(ohms / 1e3).toFixed(2).replace(/\.00$/, '')} kΩ`;
-      return `${ohms.toFixed(2).replace(/\.00$/, '')} Ω`;
+      if (ohms >= 1e6) {
+        return `${(ohms / 1e6).toFixed(3).replace(/\.?0+$/, '')} MΩ`;
+      }
+      if (ohms >= 1e3) {
+        return `${(ohms / 1e3).toFixed(3).replace(/\.?0+$/, '')} kΩ`;
+      }
+      return `${ohms.toFixed(3).replace(/\.?0+$/, '')} Ω`;
+    };
+
+    const parseToleranceRatio = (tolText) => {
+      const match = tolText.match(/([\d.]+)\s*%/);
+      return match ? parseFloat(match[1]) / 100 : 0.05;
     };
 
     bandForm.addEventListener('submit', (e) => {
       e.preventDefault();
+
       const d1 = parseInt(document.getElementById('band1')?.value, 10);
       const d2 = parseInt(document.getElementById('band2')?.value, 10);
-      const mult = parseFloat(document.getElementById('band3')?.value);
-      const tol = document.getElementById('band4')?.value || '±5%';
+      const mult = parseFloat(
+        (document.getElementById('multiplier') || document.getElementById('band3'))?.value
+      );
+      const tol =
+        (document.getElementById('tolerance') || document.getElementById('band4'))?.value ||
+        '± 5%';
 
-      if ([d1, d2].some(Number.isNaN) || Number.isNaN(mult)) return;
+      if (Number.isNaN(d1) || Number.isNaN(d2) || Number.isNaN(mult)) {
+        bandResult.className = 'error-box show';
+        bandResult.textContent = 'Vui lòng chọn đầy đủ cả 4 vạch màu hợp lệ.';
+        return;
+      }
 
       const totalOhms = (d1 * 10 + d2) * mult;
+      const ratio = parseToleranceRatio(tol);
+      const minOhms = totalOhms * (1 - ratio);
+      const maxOhms = totalOhms * (1 + ratio);
+
       bandResult.className = 'result-box show';
-      bandResult.innerHTML = `Giá trị điện trở: <strong>${formatResistance(totalOhms)}</strong> (${tol})`;
+      bandResult.innerHTML = `
+        <div>Giá trị điện trở: <strong>${formatResistance(totalOhms)} (${tol})</strong></div>
+        <div>Khoảng cho phép (${tol}): ${formatResistance(minOhms)} – ${formatResistance(maxOhms)}</div>
+      `;
     });
   }
 });
