@@ -34,7 +34,7 @@
         <h1 class="section-title">Góp ý &amp; Đề xuất bổ sung công cụ</h1>
         <p class="text-muted mb-4">Ý kiến của bạn giúp đội ngũ phát triển hoàn thiện thêm các tiện ích tính toán phục vụ môn Thực hành Điện tử cơ bản và Kỹ thuật xung số.</p>
 
-        <form action="#" method="post">
+        <form id="feedbackForm">
           <!-- Trường 1: text -->
           <div class="mb-3">
             <label for="hoTen" class="form-label fw-semibold">Họ và tên sinh viên <span class="text-danger">*</span></label>
@@ -106,6 +106,8 @@
 
           <button type="submit" class="btn btn-primary px-4 py-2 fw-semibold">Gửi góp ý ngay</button>
         </form>
+
+        <div id="feedbackResult" class="result-box" role="status" aria-live="polite"></div>
       </section>
     </div>
   </main>
