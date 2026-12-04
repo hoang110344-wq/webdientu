@@ -1,98 +1,97 @@
-document.addEventListener("DOMContentLoaded", function () {
-  // 1. Điều khiển menu thu gọn ☰ trên điện thoại
-  const menuBtn = document.getElementById("menuToggle");
-  const mainNav = document.getElementById("mainNav");
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Toggle menu trên thiết bị di động
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
 
-  if (menuBtn && mainNav) {
-    menuBtn.addEventListener("click", function () {
-      mainNav.classList.toggle("open");
-      const isExpanded = mainNav.classList.contains("open");
-      menuBtn.setAttribute("aria-expanded", isExpanded ? "true" : "false");
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
     });
   }
 
-  // 2. Chức năng chính Đề 3: Tính định luật Ohm (I = U / R và P = U * I)
-  const ohmForm = document.getElementById("ohmForm");
-  if (ohmForm) {
-    const inputU = document.getElementById("dienApU");
-    const inputR = document.getElementById("dienTroR");
-    const errorBox = document.getElementById("ohmError");
-    const resultBox = document.getElementById("ohmResult");
-    const outI = document.getElementById("ketQuaI");
-    const outP = document.getElementById("ketQuaP");
+  // 2. Xử lý form góp ý trên GitHub Pages (chạy phía trình duyệt)
+  const feedbackForm = document.getElementById('feedbackForm');
+  const feedbackResult = document.getElementById('feedbackResult');
 
-    ohmForm.addEventListener("submit", function (e) {
+  if (feedbackForm && feedbackResult) {
+    feedbackForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      const rawU = inputU.value.trim();
-      const rawR = inputR.value.trim();
-
-      // Ẩn thông báo cũ trước khi kiểm tra
-      errorBox.classList.remove("show");
-      resultBox.classList.remove("show");
-
-      // Kiểm tra bỏ trống hoặc không phải số
-      if (rawU === "" || rawR === "" || isNaN(Number(rawU)) || isNaN(Number(rawR))) {
-        errorBox.textContent = "Lỗi: Vui lòng nhập đầy đủ giá trị số hợp lệ cho cả U và R.";
-        errorBox.classList.add("show");
+      if (!feedbackForm.checkValidity()) {
+        feedbackForm.reportValidity();
         return;
       }
 
-      const u = Number(rawU);
-      const r = Number(rawR);
+      const hoTen = document.getElementById('hoTen')?.value.trim() || '';
+      const lopHoc = document.getElementById('lopHoc')?.value.trim() || '';
+      const congCuSelect = document.getElementById('congCuBoSung');
+      const tenCongCu = congCuSelect?.options[congCuSelect.selectedIndex]?.text || '';
+      const haiLong = document.querySelector('input[name="haiLong"]:checked')?.value || '5';
 
-      // Kiểm tra R bằng 0 hoặc âm
-      if (r === 0) {
-        errorBox.textContent = "Lỗi: Điện trở R không được bằng 0 (không thể chia cho 0).";
-        errorBox.classList.add("show");
-        return;
-      }
-
-      if (r < 0) {
-        errorBox.textContent = "Lỗi: Điện trở R phải là số dương lớn hơn 0.";
-        errorBox.classList.add("show");
-        return;
-      }
-
-      // Tính toán I = U / R và P = U * I
-      const i = u / r;
-      const p = u * i;
-
-      outI.textContent = i.toFixed(4) + " A (" + (i * 1000).toFixed(2) + " mA)";
-      outP.textContent = p.toFixed(4) + " W (" + (p * 1000).toFixed(2) + " mW)";
-      resultBox.classList.add("show");
+      feedbackResult.className = 'result-box show';
+      feedbackResult.innerHTML = `
+        Đã ghi nhận góp ý từ sinh viên <strong>${hoTen}</strong> (lớp <strong>${lopHoc}</strong>)
+        với mức đánh giá <strong>${haiLong} ★</strong> và đề xuất công cụ: <strong>${tenCongCu}</strong>.
+      `;
+      feedbackForm.reset();
     });
   }
 
-  // 3. Mở rộng (điểm cộng): Tính giá trị điện trở 4 vạch màu
-  const bandForm = document.getElementById("resistor4BandForm");
-  if (bandForm) {
-    const b1 = document.getElementById("band1");
-    const b2 = document.getElementById("band2");
-    const mul = document.getElementById("multiplier");
-    const tol = document.getElementById("tolerance");
-    const bandResult = document.getElementById("bandResult");
+  // 3. Tính Định luật Ohm & Công suất (nếu có trên trang)
+  const ohmForm = document.getElementById('ohmForm');
+  const ohmResult = document.getElementById('ohmResult');
+  const ohmError = document.getElementById('ohmError');
 
-    function formatOhm(value) {
-      if (value >= 1000000) {
-        return (value / 1000000).toFixed(2).replace(/\.00$/, "") + " MΩ";
-      }
-      if (value >= 1000) {
-        return (value / 1000).toFixed(2).replace(/\.00$/, "") + " kΩ";
-      }
-      return value.toFixed(2).replace(/\.00$/, "") + " Ω";
-    }
-
-    bandForm.addEventListener("submit", function (e) {
+  if (ohmForm && ohmResult && ohmError) {
+    ohmForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const d1 = Number(b1.value);
-      const d2 = Number(b2.value);
-      const m = Number(mul.value);
-      const t = tol.value;
+      const uVal = parseFloat(document.getElementById('dienAp')?.value);
+      const rVal = parseFloat(document.getElementById('dienTro')?.value);
 
-      const resistance = (d1 * 10 + d2) * m;
-      bandResult.textContent = "Giá trị điện trở: " + formatOhm(resistance) + " " + t;
-      bandResult.classList.add("show");
+      ohmResult.classList.remove('show');
+      ohmError.classList.remove('show');
+
+      if (Number.isNaN(uVal) || Number.isNaN(rVal) || uVal <= 0 || rVal <= 0) {
+        ohmError.textContent = 'Vui lòng nhập điện áp U (V) và điện trở R (Ω) lớn hơn 0.';
+        ohmError.classList.add('show');
+        return;
+      }
+
+      const currentI = uVal / rVal;
+      const powerP = uVal * currentI;
+
+      ohmResult.innerHTML = `
+        Dòng điện <strong>I = ${currentI.toFixed(4)} A</strong> (${(currentI * 1000).toFixed(2)} mA) —
+        Công suất <strong>P = ${powerP.toFixed(4)} W</strong> (${(powerP * 1000).toFixed(2)} mW).
+      `;
+      ohmResult.classList.add('show');
+    });
+  }
+
+  // 4. Tính điện trở 4 vạch màu (nếu có trên trang)
+  const bandForm = document.getElementById('resistor4Form');
+  const bandResult = document.getElementById('resistor4Result');
+
+  if (bandForm && bandResult) {
+    const formatResistance = (ohms) => {
+      if (ohms >= 1e6) return `${(ohms / 1e6).toFixed(2).replace(/\.00$/, '')} MΩ`;
+      if (ohms >= 1e3) return `${(ohms / 1e3).toFixed(2).replace(/\.00$/, '')} kΩ`;
+      return `${ohms.toFixed(2).replace(/\.00$/, '')} Ω`;
+    };
+
+    bandForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d1 = parseInt(document.getElementById('band1')?.value, 10);
+      const d2 = parseInt(document.getElementById('band2')?.value, 10);
+      const mult = parseFloat(document.getElementById('band3')?.value);
+      const tol = document.getElementById('band4')?.value || '±5%';
+
+      if ([d1, d2].some(Number.isNaN) || Number.isNaN(mult)) return;
+
+      const totalOhms = (d1 * 10 + d2) * mult;
+      bandResult.className = 'result-box show';
+      bandResult.innerHTML = `Giá trị điện trở: <strong>${formatResistance(totalOhms)}</strong> (${tol})`;
     });
   }
 });
